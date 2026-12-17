@@ -1,0 +1,407 @@
+
+/* ========================================
+   01. Global Variables
+======================================== */
+
+:root {
+    color-scheme: dark;
+
+    --bg: #0b111b;
+    --panel: #131e2c;
+    --ink: #eef4ff;
+    --muted: #a8b6ca;
+    --accent: #65e6bd;
+}
+
+
+/* ========================================
+   02. Global Styles
+======================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 16px/1.7 system-ui, sans-serif;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 4px;
+}
+
+
+/* ========================================
+   03. Header and Navigation
+======================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 5;
+
+    background: #0b111bf5;
+    border-bottom: 1px solid #263344;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px max(5vw, 20px);
+}
+
+.brand {
+    font-size: 28px;
+    font-weight: 900;
+}
+
+.brand span,
+h1 span,
+.eyebrow,
+small {
+    color: var(--accent);
+}
+
+nav {
+    display: flex;
+    gap: 24px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+#menu {
+    display: none;
+}
+
+
+/* ========================================
+   04. Main Layout and Sections
+======================================== */
+
+main {
+    max-width: 1160px;
+    margin: auto;
+    padding: 0 5vw;
+}
+
+section {
+    padding: 80px 0;
+    border-bottom: 1px solid #263344;
+}
+
+
+/* ========================================
+   05. Hero Section
+======================================== */
+
+.hero {
+    min-height: 75vh;
+
+    display: grid;
+    grid-template-columns: 1.5fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+
+/* ========================================
+   06. Typography
+======================================== */
+
+h1,
+h2,
+h3,
+p {
+    margin-top: 0;
+}
+
+h1 {
+    font-size: clamp(46px, 7vw, 86px);
+    line-height: 1.05;
+    letter-spacing: -0.06em;
+    margin-bottom: 25px;
+}
+
+h2 {
+    font-size: clamp(32px, 5vw, 48px);
+    line-height: 1.2;
+    letter-spacing: -0.04em;
+}
+
+h3 {
+    font-size: 22px;
+    line-height: 1.3;
+}
+
+p {
+    color: var(--muted);
+    max-width: 760px;
+}
+
+.lead {
+    font-size: 22px;
+    color: var(--ink);
+}
+
+.eyebrow {
+    font-size: 12px;
+    letter-spacing: 0.18em;
+    font-weight: 700;
+}
+
+
+/* ========================================
+   07. Buttons and Actions
+======================================== */
+
+.actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn {
+    display: inline-block;
+
+    background: var(--accent);
+    color: #0b111b;
+
+    padding: 12px 20px;
+    border-radius: 8px;
+
+    font-weight: 700;
+}
+
+.outline {
+    background: transparent;
+    color: var(--ink);
+    border: 1px solid #526176;
+}
+
+.btn:hover {
+    filter: brightness(1.15);
+}
+
+
+/* ========================================
+   08. Profile Picture
+======================================== */
+
+.portrait {
+    position: relative;
+    aspect-ratio: 1;
+
+    background: radial-gradient(
+        circle at 25% 20%,
+        #245e59,
+        #142334 70%
+    );
+
+    border: 1px solid #41615e;
+    border-radius: 32px;
+
+    display: grid;
+    place-content: center;
+
+    text-align: center;
+    overflow: hidden;
+}
+
+.portrait strong {
+    font-size: clamp(80px, 15vw, 160px);
+    line-height: 1.2;
+    color: var(--accent);
+}
+
+.portrait img:not([hidden]) {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* ========================================
+   09. Skills and Project Cards
+======================================== */
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+article {
+    background: var(--panel);
+
+    padding: 26px;
+    border: 1px solid #29384b;
+    border-radius: 14px;
+
+    transition:
+        transform 0.2s,
+        border-color 0.2s;
+}
+
+article:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+}
+
+article p {
+    margin-bottom: 8px;
+}
+
+
+/* ========================================
+   10. Featured Project
+======================================== */
+
+.featured {
+    grid-column: 1 / -1;
+
+    background: linear-gradient(
+        120deg,
+        #173b3a,
+        #131e2c
+    );
+}
+
+.tag {
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.13em;
+
+    display: block;
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+   11. Education Timeline
+======================================== */
+
+.timeline {
+    display: grid;
+    gap: 14px;
+}
+
+
+/* ========================================
+   12. Footer
+======================================== */
+
+footer {
+    text-align: center;
+    padding: 30px;
+
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* ========================================
+   13. Responsive Design
+   Mobile and Tablet Devices
+======================================== */
+
+@media (max-width: 720px) {
+
+    /* Mobile Menu Button */
+
+    #menu {
+        display: block;
+
+        background: none;
+        color: var(--ink);
+
+        border: 1px solid #526176;
+        border-radius: 6px;
+
+        padding: 5px 12px;
+        font-size: 22px;
+    }
+
+
+    /* Mobile Navigation */
+
+    nav {
+        display: none;
+        position: absolute;
+
+        top: 100%;
+        left: 0;
+        right: 0;
+
+        background: var(--panel);
+        padding: 20px;
+
+        flex-direction: column;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+
+    /* Responsive Layout */
+
+    .hero,
+    .grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero {
+        gap: 30px;
+    }
+
+
+    /* Responsive Profile Picture */
+
+    .portrait {
+        max-width: 320px;
+        width: 100%;
+    }
+
+
+    /* Responsive Section Spacing */
+
+    section {
+        padding: 55px 0;
+    }
+}
+
+
+/* ========================================
+   14. Accessibility
+   Reduced Motion Preferences
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    article {
+        transition: none;
+    }
+}
